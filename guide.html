@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundwell brand guide</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="brand/tokens/tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="./"><img src="brand/assets/fundwell-logo-blue.svg" alt="Fundwell" class="logo"></a>
+    <nav>
+      <a href="./#guide">Brand guide</a>
+      <a href="./#boards">Design system</a>
+      <a href="./#screens">Reference screens</a>
+      <a href="./#thumbnails">Blog thumbnails</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="doc">
+    <a class="back" href="./#guide">Back to the brand guide</a>
+    <div id="content"><p>Loading…</p></div>
+  </article>
+</main>
+<script>
+  const allowed = ["README.md","SKILL.md","guidelines/colors.md","guidelines/typography.md","guidelines/layout-shape-elevation.md","guidelines/buttons-and-interaction.md","guidelines/components.md","guidelines/copy-and-voice.md","guidelines/do-and-dont.md","guidelines/qa-checklist.md","patterns/offer-flow.md","reference/README.md"];
+  const doc = new URLSearchParams(location.search).get("doc") || "README.md";
+  const el = document.getElementById("content");
+  if (!allowed.includes(doc)) { el.innerHTML = "<p>That document is not part of the brand guide.</p>"; }
+  else {
+    fetch("brand/" + doc).then(r => r.text()).then(md => {
+      md = md.replace(/^---[\s\S]*?---\s*/, "");
+      el.innerHTML = marked.parse(md);
+      const h = el.querySelector("h1"); if (h) document.title = h.textContent + " | Fundwell brand guide";
+    }).catch(() => { el.innerHTML = "<p>Could not load this document.</p>"; });
+  }
+</script>
+</body>
+</html>

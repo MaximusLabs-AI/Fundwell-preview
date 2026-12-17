@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Fundwell Brand Tokens — drop-in stylesheet
+   Paths assume this file lives in /tokens and fonts in /fonts.
+   ========================================================================== */
+
+/* ---- Fonts ---- */
+@font-face {
+  font-family: "Early Sans Variable";
+  src: url("../fonts/EarlySansVariable-Regular.ttf") format("truetype-variations"),
+       url("../fonts/EarlySansVariable-Regular.ttf") format("truetype");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-Variable.ttf") format("truetype-variations"),
+       url("../fonts/IBMPlexSans-Variable.ttf") format("truetype");
+  font-weight: 100 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Primary */
+  --fw-blue: #0043F2;            /* Fundwell Blue — CTA, links, selected */
+  --fw-blue-hover: #0034BD;      /* Fundwell Dark Blue — hover/pressed */
+  --fw-deep-current: #4369CC;    /* muted secondary blue (admin icons) */
+  --fw-morning-drive: #7FA1F8;   /* pale accent; slider track @50% */
+  --fw-royal: #180AFA;           /* gradient endpoint only */
+
+  /* Blue washes */
+  --fw-blue-300: #B5C9FB;        /* soft borders, toggle hover border */
+  --fw-wash: #EAF0FE;            /* light blue surface, soft buttons */
+  --fw-wash-2: #DCE7FD;          /* hover state for soft/toggle */
+  --fw-panel: rgba(127,161,248,0.08); /* Morning Drive @8% — inner panels */
+
+  /* Ink */
+  --fw-ink: #001428;             /* Dark Well — headings, body, values */
+  --fw-ink-75: rgba(0,20,40,0.75); /* eyebrow + field labels */
+  --fw-ink-72: rgba(0,20,40,0.72); /* secondary UI text */
+  --fw-ink-50: rgba(0,20,40,0.50); /* muted: bounds, fine print */
+  --fw-dark-blue: #012C59;       /* callout copy */
+
+  /* Surfaces + lines */
+  --fw-white: #FFFFFF;
+  --fw-sunlit: #F8F4F0;          /* callouts, request box, approved panel */
+  --fw-border: #E6E6E6;
+  --fw-border-strong: #D0D0D0;
+  --fw-card-border: rgba(0,0,0,0.06);
+  --fw-disabled: #C7CDD4;
+
+  /* Status */
+  --fw-green: #24BC8F;           /* Green Velour — success */
+  --fw-green-bg: #E6F7F1;
+  --fw-error: #C7402E;
+  --fw-error-bg: #FCF2F0;
+
+  /* Tags (card corner) */
+  --fw-tag-green: #DEF5EC;       /* Lowest Total Cost */
+  --fw-tag-blue: #DDE7FE;        /* Recommended Term */
+  --fw-tag-purple: #ECE7FB;      /* Lowest Monthly Equivalent */
+
+  /* Type */
+  --fw-font-display: 'Early Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --fw-font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --fw-radius-pill: 40px;        /* every button */
+  --fw-radius-card: 8px;         /* offer/product cards, callouts */
+  --fw-radius-panel: 12px;       /* inner panels, icon chips, dropzones */
+  --fw-radius-badge: 14px;       /* term badge */
+  --fw-radius-toggle: 7px;       /* segmented toggle buttons */
+  --fw-radius-input: 8px;        /* textarea */
+  --fw-radius-input-sm: 4px;     /* admin inputs */
+
+  /* Elevation */
+  --fw-shadow-card: 0 2px 6px rgba(0,0,0,0.08), 0 12px 18px rgba(0,0,0,0.05);
+  --fw-shadow-card-hover: 0 6px 24px rgba(0,20,40,0.10);
+  --fw-shadow-chip: 0 1px 3px rgba(0,20,40,0.10);
+
+  /* Motion */
+  --fw-dur-fast: .15s;
+  --fw-dur-card: .16s;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--fw-font-body);
+  background: var(--fw-white);
+  color: var(--fw-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font-family: inherit; }
+a { color: var(--fw-blue); }
+a:hover { color: var(--fw-blue-hover); }
+
+/* ==========================================================================
+   HOVER / INTERACTION CLASSES — required. Pick ONE per element.
+   Never add a hover class to an element that is in its active/selected state.
+   ========================================================================== */
+
+/* Cards: subtle lift */
+.fw-card { transition: transform var(--fw-dur-card) ease, box-shadow var(--fw-dur-card) ease; }
+.fw-card:hover { transform: translateY(-2px); box-shadow: var(--fw-shadow-card-hover) !important; }
+
+/* Primary: Fundwell Blue fill → Dark Blue. Text stays WHITE. */
+.fw-blue { transition: background var(--fw-dur-fast) ease, border-color var(--fw-dur-fast) ease; }
+.fw-blue:hover { background: var(--fw-blue-hover) !important; border-color: var(--fw-blue-hover) !important; color: #fff !important; }
+
+/* Text-only blue links/icons → Dark Blue */
+.fw-blue-text { transition: color var(--fw-dur-fast) ease; }
+.fw-blue-text:hover { color: var(--fw-blue-hover) !important; }
+.fw-blue-text:hover svg { stroke: var(--fw-blue-hover) !important; }
+
+/* Secondary (white / outline) → fills Dark Well, text white */
+.fw-secondary { transition: background var(--fw-dur-fast) ease, color var(--fw-dur-fast) ease, border-color var(--fw-dur-fast) ease; }
+.fw-secondary:hover { background: var(--fw-ink) !important; color: #fff !important; border-color: var(--fw-ink) !important; }
+.fw-secondary:hover svg { stroke: #fff !important; }
+
+/* Soft (light-blue fill, blue text) → slightly deeper wash, Dark Blue text */
+.fw-soft { transition: background var(--fw-dur-fast) ease, color var(--fw-dur-fast) ease; }
+.fw-soft:hover { background: var(--fw-wash-2) !important; color: var(--fw-blue-hover) !important; }
+.fw-soft:hover svg { stroke: var(--fw-blue-hover) !important; }
+
+/* Outlined blue (e.g. "Compare All Term Options") → inverts to filled blue; chevron flips */
+.fw-invert { transition: background var(--fw-dur-fast) ease, color var(--fw-dur-fast) ease; }
+.fw-invert svg { transition: transform .18s ease, stroke var(--fw-dur-fast) ease; }
+.fw-invert:hover { background: var(--fw-blue) !important; color: #fff !important; }
+.fw-invert:hover svg { stroke: #fff !important; transform: rotate(180deg); }
+
+/* Toggle / chip (unselected only) → deepens within blue family */
+.fw-toggle { transition: background var(--fw-dur-fast) ease, color var(--fw-dur-fast) ease, border-color var(--fw-dur-fast) ease; }
+.fw-toggle:hover { background: var(--fw-wash-2) !important; color: var(--fw-ink) !important; border-color: var(--fw-blue-300) !important; }
+
+/* Press state for all buttons */
+button:active:not(:disabled) { transform: translateY(1px); opacity: .95; }
+
+/* ==========================================================================
+   RANGE SLIDER
+   ========================================================================== */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; background: transparent; cursor: pointer; margin: 0; }
+input[type=range]:focus { outline: none; }
+/* set --fill on the element to the % position, e.g. style="--fill: 42%" */
+input[type=range]::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg, var(--fw-blue), var(--fw-royal)) 0 / var(--fill, 0%) 100% no-repeat, rgba(127,161,248,0.5);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--fw-blue); border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,67,242,0.35); margin-top: -5px;
+  transition: width .12s ease, height .12s ease, margin-top .12s ease;
+}
+input[type=range]:hover::-webkit-slider-thumb,
+input[type=range]:active::-webkit-slider-thumb { width: 23px; height: 23px; margin-top: -6.5px; }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: rgba(127,161,248,0.5); }
+input[type=range]::-moz-range-progress { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--fw-blue), var(--fw-royal)); }
+input[type=range]::-moz-range-thumb {
+  width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%;
+  background: var(--fw-blue); box-shadow: 0 2px 6px rgba(0,67,242,0.35);
+  transition: width .12s ease, height .12s ease;
+}
+input[type=range]:hover::-moz-range-thumb,
+input[type=range]:active::-moz-range-thumb { width: 23px; height: 23px; }
+
+/* ==========================================================================
+   SLIDER COACH TOOLTIP — gentle bob, dismissed on first drag
+   ========================================================================== */
+@keyframes fwCoachBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-5px); }
+}
+.fw-coach { transform: translateX(-50%); animation: fwCoachBob 1.6s ease-in-out infinite; }
+
+
+/* Keyboard focus ring (approved): appears only for keyboard navigation, never on mouse click */
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible {
+  outline: 2px solid var(--fw-blue);
+  outline-offset: 2px;
+}
