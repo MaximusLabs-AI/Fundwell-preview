@@ -68,3 +68,28 @@ h1, h2, h3 { font-family: var(--fw-font-display); font-weight: 500; color: var(-
 
 .thumb { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .thumb figcaption { font-family: var(--fw-font-display); font-weight: 500; font-size: 15px; color: var(--fw-ink); }
+
+/* Client pick */
+.pick-bar { position: sticky; top: var(--topbar-h, 59px); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; margin-bottom: 28px; background: var(--fw-wash); border-radius: 12px; }
+#pick-count { font-family: var(--fw-font-display); font-weight: 500; font-size: 16px; color: var(--fw-ink); }
+.pick-btn { font: 600 15px/1 var(--fw-font-body); color: #fff; background: var(--fw-blue); border: 0; border-radius: 8px; padding: 12px 18px; cursor: pointer; transition: background .15s ease; }
+.pick-btn:hover { background: var(--fw-blue-hover); }
+.pick-btn:focus-visible { outline: 2px solid var(--fw-ink); outline-offset: 2px; }
+.pick { border: 0; margin: 0; padding: 0 0 48px; min-width: 0; }
+.pick + .pick { padding-top: 40px; border-top: 1px solid var(--fw-border); }
+.pick legend { float: left; width: 100%; padding: 0; font-family: var(--fw-font-display); font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fw-ink); }
+.pick-prompt { clear: both; padding-top: 6px; margin: 0 0 20px; font-size: 15px; color: var(--fw-ink-72); }
+.pick-prompt a { color: var(--fw-blue); font-weight: 600; }
+.pick-prompt a:hover { color: var(--fw-blue-hover); }
+.pick-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .pick-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pick-options { grid-template-columns: 1fr; } .pick-bar { flex-direction: column; align-items: stretch; } }
+.opt { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 12px; border: 1px solid var(--fw-border); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.opt:hover { border-color: var(--fw-morning-drive); }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.opt-name { display: flex; align-items: center; gap: 10px; padding: 0 4px 4px; font-family: var(--fw-font-display); font-weight: 500; font-size: 16px; color: var(--fw-ink); }
+.box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #8A97A8; background: #fff center/14px no-repeat; transition: background-color .15s ease, border-color .15s ease; }
+.opt:has(input:checked) { border-color: var(--fw-blue); box-shadow: 0 0 0 1px var(--fw-blue); }
+.opt:has(input:checked) .box { border-color: var(--fw-blue); background-color: var(--fw-blue); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--fw-ink); outline-offset: 2px; }
