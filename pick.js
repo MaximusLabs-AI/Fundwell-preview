@@ -44,5 +44,26 @@
     } else { window.prompt('Copy your picks:', text); }
   });
 
+  // Clicking a design that is already ticked clears it.
+  document.addEventListener("pointerdown", function (e) {
+    var opt = e.target.closest(".opt");
+    if (opt) opt.dataset.was = opt.querySelector("input").checked ? "1" : "";
+  });
+  document.addEventListener("click", function (e) {
+    var opt = e.target.closest(".opt");
+    if (!opt || opt.dataset.was !== "1") return;
+    e.preventDefault();
+    opt.dataset.was = "";
+    opt.querySelector("input").checked = false;
+    update();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === " " || e.key === "Enter") && e.target.matches(".pick input:checked")) {
+      e.preventDefault();
+      e.target.checked = false;
+      update();
+    }
+  });
+
   update();
 })();
